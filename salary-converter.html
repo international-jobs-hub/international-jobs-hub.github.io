@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Salary Converter: Hourly, Monthly and Yearly Pay | International Jobs Hub</title>
+<meta name="description" content="Convert hourly, daily, weekly, monthly and yearly salary to compare job offers. Free calculator.">
+<link rel="canonical" href="https://international-jobs-hub.github.io/salary-converter.html">
+<meta property="og:title" content="Salary Converter: Hourly, Monthly and Yearly Pay | International Jobs Hub">
+<meta property="og:description" content="Convert hourly, daily, weekly, monthly and yearly salary to compare job offers. Free calculator.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap bar"><a class="logo" href="index.html"><span class="mark">IJ</span> International Jobs Hub</a>
+<button class="menu" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="guides.html">Guides</a><a href="tools.html">Free Tools</a><a href="job-sites.html">Job Sites</a></nav></div></header>
+<div class="wrap"></div>
+<main class="wrap layout"><article class="art"><nav class="crumb"><a href="index.html">Home</a> &rsaquo; <a href="tools.html">Tools</a></nav>
+<h1>Salary Converter: Hourly, Monthly and Yearly Pay</h1><p class="lead">Enter any one amount and your working hours, and see the same pay in every period.</p>
+<div class="toolbox"><div class="fields"><label>Amount<input id="amt" type="number" min="0" step="any" value="1000"></label>
+<label>Period<select id="per"><option value="h">Per hour</option><option value="d">Per day</option><option value="w">Per week</option><option value="m" selected>Per month</option><option value="y">Per year</option></select></label>
+<label>Hours per week<input id="hrs" type="number" min="1" max="100" value="40"></label><label>Weeks per year<input id="wks" type="number" min="1" max="52" value="52"></label></div>
+<div id="res" class="results"></div></div>
+
+<h2>How the numbers work</h2><p>The converter turns your amount into a yearly figure first, using your hours per week and weeks per year, and then divides it into the other periods. Amounts are before tax and before any benefits or bonuses. Compare more than the headline number: read our guide on <a href="articles/negotiate-your-salary.html">negotiating your salary</a>.</p>
+
+<p class="note">Everything runs in your browser. We do not collect or store what you type.</p></article>
+<aside class="side"><div class="box"><strong>Related guides</strong><a href="articles/write-a-cover-letter.html">Write a cover letter</a><a href="articles/negotiate-your-salary.html">Negotiate your salary</a><a href="articles/common-interview-questions.html">Common interview questions</a></div></aside></main>
+<script>var $=function(i){return document.getElementById(i)};function f(x){return x.toLocaleString(undefined,{maximumFractionDigits:2})}
+function calc(){var a=parseFloat($('amt').value)||0,h=parseFloat($('hrs').value)||40,w=parseFloat($('wks').value)||52,p=$('per').value;var yr;
+if(p=='h')yr=a*h*w;else if(p=='d')yr=a*(h/8)*w;else if(p=='w')yr=a*w;else if(p=='m')yr=a*12;else yr=a;
+var rows=[['Per hour',yr/(h*w)],['Per day (8 hours)',yr/(h*w)*8],['Per week',yr/w],['Per month',yr/12],['Per year',yr]];
+$('res').innerHTML=rows.map(function(r){return '<div><span>'+r[0]+'</span><strong>'+f(r[1])+'</strong></div>'}).join('')}
+['amt','per','hrs','wks'].forEach(function(i){$(i).oninput=calc;$(i).onchange=calc});calc();</script>
+
+<footer class="foot"><div class="wrap">
+<div class="fgrid"><div><strong>International Jobs Hub</strong><p>Free career guides and job tools. Written for job seekers and early-career professionals.</p></div>
+<div><strong>Topics</strong><a href="category-resume.html">Resume</a><a href="category-interview.html">Interview</a><a href="category-job-search.html">Job Search</a><a href="category-career-growth.html">Career Growth</a></div>
+<div><strong>Site</strong><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="disclaimer.html">Disclaimer</a></div></div>
+<p class="copy">&copy; 2026 International Jobs Hub. All rights reserved. Advertising may appear on this site.</p></div></footer>
+
+<script src="assets/site.js"></script>
+
+</body>
+</html>

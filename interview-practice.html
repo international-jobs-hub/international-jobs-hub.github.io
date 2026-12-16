@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interview Practice: Random Questions With a Timer | International Jobs Hub</title>
+<meta name="description" content="Practise common job interview questions out loud with a random question generator and a 2-minute timer.">
+<link rel="canonical" href="https://international-jobs-hub.github.io/interview-practice.html">
+<meta property="og:title" content="Interview Practice: Random Questions With a Timer | International Jobs Hub">
+<meta property="og:description" content="Practise common job interview questions out loud with a random question generator and a 2-minute timer.">
+<meta property="og:type" content="website">
+<link rel="stylesheet" href="assets/style.css">
+
+</head>
+<body>
+<header class="top"><div class="wrap bar"><a class="logo" href="index.html"><span class="mark">IJ</span> International Jobs Hub</a>
+<button class="menu" aria-label="Menu" onclick="document.querySelector('.nav').classList.toggle('open')">&#9776;</button>
+<nav class="nav"><a href="index.html">Home</a><a href="guides.html">Guides</a><a href="tools.html">Free Tools</a><a href="job-sites.html">Job Sites</a></nav></div></header>
+<div class="wrap"></div>
+<main class="wrap layout"><article class="art"><nav class="crumb"><a href="index.html">Home</a> &rsaquo; <a href="tools.html">Tools</a></nav>
+<h1>Interview Practice: Random Questions With a Timer</h1><p class="lead">Click New question, answer out loud for up to two minutes and repeat. Practising out loud is the fastest way to feel confident.</p>
+<div class="toolbox"><div class="qbox" id="q">Click "New question" to start</div><div class="timer" id="tm">02:00</div><button class="btn" id="nq">New question</button><button class="btn alt" id="st">Start timer</button><button class="btn alt" id="rs">Reset</button></div>
+
+<h2>How to practise</h2><p>Answer in the STAR format (Situation, Task, Action, Result), record yourself on your phone and listen back. Read our list of <a href="articles/common-interview-questions.html">10 common interview questions</a> and the guide to <a href="articles/video-interview-tips.html">video interviews</a>.</p>
+
+<p class="note">Everything runs in your browser. We do not collect or store what you type.</p></article>
+<aside class="side"><div class="box"><strong>Related guides</strong><a href="articles/write-a-cover-letter.html">Write a cover letter</a><a href="articles/negotiate-your-salary.html">Negotiate your salary</a><a href="articles/common-interview-questions.html">Common interview questions</a></div></aside></main>
+<script>var Q=["Tell me about yourself.", "Why do you want this job?", "What are your greatest strengths?", "What is a weakness you are working on?", "Tell me about a time you faced a challenge at work or school.", "Why did you leave your last job?", "Where do you see yourself in five years?", "How do you handle pressure and deadlines?", "Why should we hire you?", "Describe a time you worked in a team.", "Tell me about a mistake you made and what you learned.", "How do you prioritise when you have many tasks?", "What do you know about our company?", "How do you handle feedback or criticism?", "Describe a time you helped a customer or colleague.", "What motivates you at work?", "How would your friends or teachers describe you?", "What are your salary expectations?", "Do you have any questions for us?", "Tell me about a goal you achieved and how."];var $=function(i){return document.getElementById(i)},t=120,iv=null;function show(){var m=Math.floor(t/60),s=t%60;$('tm').textContent=(m<10?'0':'')+m+':'+(s<10?'0':'')+s}
+function stop(){if(iv){clearInterval(iv);iv=null}}$('nq').onclick=function(){stop();t=120;show();$('q').textContent=Q[Math.floor(Math.random()*Q.length)];$('st').textContent='Start timer'};
+$('st').onclick=function(){if(iv){stop();$('st').textContent='Start timer';return}$('st').textContent='Pause';iv=setInterval(function(){if(t>0){t--;show()}else{stop();$('st').textContent='Start timer'}},1000)};
+$('rs').onclick=function(){stop();t=120;show();$('st').textContent='Start timer'};show();</script>
+
+<footer class="foot"><div class="wrap">
+<div class="fgrid"><div><strong>International Jobs Hub</strong><p>Free career guides and job tools. Written for job seekers and early-career professionals.</p></div>
+<div><strong>Topics</strong><a href="category-resume.html">Resume</a><a href="category-interview.html">Interview</a><a href="category-job-search.html">Job Search</a><a href="category-career-growth.html">Career Growth</a></div>
+<div><strong>Site</strong><a href="about.html">About</a><a href="contact.html">Contact</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="disclaimer.html">Disclaimer</a></div></div>
+<p class="copy">&copy; 2026 International Jobs Hub. All rights reserved. Advertising may appear on this site.</p></div></footer>
+
+<script src="assets/site.js"></script>
+
+</body>
+</html>
